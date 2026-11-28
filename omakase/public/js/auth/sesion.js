@@ -8,7 +8,8 @@ const RUTA_POR_ROL = {
     MESERO: "ordenes.html",
     COCINERO: "cocina.html",
     CAJERO: "caja.html",
-    ADMINISTRADOR: "menu.html"
+    ADMINISTRADOR: "menu.html",
+    GESTOR: "usuarios.html"
 };
 
 export function rutaInicio(rol) {

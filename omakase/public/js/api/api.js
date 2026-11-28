@@ -28,8 +28,16 @@ export function listarUsuarios() {
     return peticion("GET", "/usuarios");
 }
 
+export function crearUsuario({ nombre, correo, usuario, password, rol }) {
+    return peticion("POST", "/usuarios", { nombre, correo, usuario, password, rol });
+}
+
 export function actualizarUsuario(usuarioId, { rol, activo }) {
     return peticion("PUT", `/usuarios/${id(usuarioId)}`, { rol, activo });
+}
+
+export function restablecerPassword(usuarioId, { password }) {
+    return peticion("POST", `/usuarios/${id(usuarioId)}/password`, { password });
 }
 
 // ---------------------------------------------------------------- Menú

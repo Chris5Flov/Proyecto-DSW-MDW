@@ -58,8 +58,8 @@ formulario.addEventListener("submit", (evento) => {
     mientrasEspera(boton, async () => {
         try {
             await registrarUsuario({ nombre, correo, usuario, password, confirmarPassword });
-            mostrarExito("Cuenta creada correctamente. Redirigiendo a iniciar sesión…");
-            setTimeout(() => window.location.replace("login.html"), 700);
+            mostrarExito("Cuenta creada. Quedará inactiva hasta que el Gestor la apruebe y te asigne un rol.");
+            setTimeout(() => window.location.replace("login.html"), 2500);
         } catch (error) {
             mostrarErrorFormulario(error.message || "No se pudo completar el registro.");
         }
