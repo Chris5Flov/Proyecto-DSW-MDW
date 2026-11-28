@@ -22,27 +22,11 @@ final class AuthController
     public function register(): never
     {
         $datos = Validacion::leerJson();
-        $nombre = Validacion::textoObligatorio($datos['nombre'] ?? null, 'El nombre completo es obligatorio');
-        if (mb_strlen($nombre) < 3 || mb_strlen($nombre) > 100) {
-            throw new ReglaNegocioException('El nombre completo debe tener entre 3 y 100 caracteres');
-        }
-
-        $correo = strtolower(Validacion::textoObligatorio($datos['correo'] ?? null, 'El correo electrónico es obligatorio'));
-        if (!filter_var($correo, FILTER_VALIDATE_EMAIL) || mb_strlen($correo) > 120) {
-            throw new ReglaNegocioException('Ingresa un correo electrónico válido');
-        }
-
-        $usuario = Validacion::textoObligatorio($datos['usuario'] ?? null, 'El nombre de usuario es obligatorio');
-        if (!preg_match('/^[A-Za-z0-9_.\-]{3,30}$/', $usuario)) {
-            throw new ReglaNegocioException('El usuario debe tener entre 3 y 30 caracteres (letras, números, ., - o _)');
-        }
-
-        $password = (string) ($datos['password'] ?? '');
-        $confirmar = (string) ($datos['confirmarPassword'] ?? '');
-        if (strlen($password) < 8 || strlen($password) > 128) {
-            throw new ReglaNegocioException('La contraseña debe tener entre 8 y 128 caracteres');
-        }
-        if ($password !== $confirmar) {
+        $nombre = Validacion::nombreCompleto($datos['nombre'] ?? null);
+        $correo = Validacion::correo($datos['correo'] ?? null);
+        $usuario = Validacion::nombreUsuario($datos['usuario'] ?? null);
+        $password = Validacion::password($datos['password'] ?? null);
+        if ($password !== (string) ($datos['confirmarPassword'] ?? '')) {
             throw new ReglaNegocioException('Las contraseñas no coinciden');
         }
 
@@ -51,7 +35,8 @@ final class AuthController
         }
 
         $hash = password_hash($password, PASSWORD_DEFAULT);
-        $creado = $this->usuarios->crear($nombre, $correo, $usuario, $hash, 'MESERO');
+        // Registro público: la cuenta queda INACTIVA (rol provisional Mesero) hasta que el Gestor la apruebe y asigne su rol.
+        $creado = $this->usuarios->crear($nombre, $correo, $usuario, $hash, 'MESERO', false);
         Respuesta::creado($creado);
     }
 
@@ -68,8 +53,11 @@ final class AuthController
         }
 
         $usuario = $this->usuarios->buscarPorIdentificador($identificador);
-        if ($usuario === null || !$usuario['activo'] || !password_verify($password, $usuario['password_hash'])) {
-            throw new ReglaNegocioException('Credenciales inválidas o usuario inactivo', 401);
+        if ($usuario === null || !password_verify($password, $usuario['password_hash'])) {
+            throw new ReglaNegocioException('Credenciales inválidas', 401);
+        }
+        if (!$usuario['activo']) {
+            throw new ReglaNegocioException('Tu cuenta está pendiente de aprobación o fue desactivada. Contacta al Gestor.', 401);
         }
 
         Sesion::establecerUsuario($usuario['id']);

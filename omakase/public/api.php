@@ -42,7 +42,9 @@ try {
         ['POST', '#^/api/auth/logout$#',   fn() => $auth->logout()],
         ['GET',  '#^/api/auth/me$#',       fn() => $auth->me()],
         ['GET',  '#^/api/usuarios$#',      fn() => $usuario->listar()],
+        ['POST', '#^/api/usuarios$#',      fn() => $usuario->crear()],
         ['PUT',  '#^/api/usuarios/([^/]+)$#', fn(string $id) => $usuario->actualizar($id)],
+        ['POST', '#^/api/usuarios/([^/]+)/password$#', fn(string $id) => $usuario->restablecerPassword($id)],
 
         // Menú (RF1)
         ['GET',    '#^/api/platos$#',             fn() => $menu->listarPlatos()],

@@ -51,11 +51,11 @@ final class UsuarioRepository
     }
 
     /** @return array{id:int, usuario:string, nombre:string, correo:string, rol:string, activo:bool} */
-    public function crear(string $nombre, string $correo, string $usuario, string $passwordHash, string $rolNombre): array
+    public function crear(string $nombre, string $correo, string $usuario, string $passwordHash, string $rolNombre, bool $activo = true): array
     {
         $rolId = $this->obtenerRolId($rolNombre);
         $sql = 'INSERT INTO usuarios (usuario, nombre, correo, password_hash, rol_id, activo)
-                VALUES (:usuario, :nombre, :correo, :hash, :rol_id, 1)';
+                VALUES (:usuario, :nombre, :correo, :hash, :rol_id, :activo)';
         $stmt = $this->pdo->prepare($sql);
         $stmt->execute([
             ':usuario' => $usuario,
@@ -63,6 +63,7 @@ final class UsuarioRepository
             ':correo'  => $correo,
             ':hash'    => $passwordHash,
             ':rol_id'  => $rolId,
+            ':activo'  => $activo ? 1 : 0,
         ]);
         $nuevoId = (int) $this->pdo->lastInsertId();
         return $this->buscarPorId($nuevoId) ?? throw new RuntimeException('No se pudo recuperar el usuario creado');
@@ -93,6 +94,15 @@ final class UsuarioRepository
             ':id'     => $id,
         ]);
         return $this->buscarPorId($id);
+    }
+
+    public function restablecerPassword(int $id, string $passwordHash): void
+    {
+        if ($this->buscarPorId($id) === null) {
+            throw new ReglaNegocioException("No existe el usuario $id", 404);
+        }
+        $stmt = $this->pdo->prepare('UPDATE usuarios SET password_hash = :hash WHERE id = :id');
+        $stmt->execute([':hash' => $passwordHash, ':id' => $id]);
     }
 
     private function obtenerRolId(string $rolNombre): int

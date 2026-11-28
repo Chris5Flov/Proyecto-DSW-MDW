@@ -38,6 +38,42 @@ final class Validacion
         return $limpio;
     }
 
+    public static function nombreCompleto(mixed $valor): string
+    {
+        $nombre = self::textoObligatorio($valor, 'El nombre completo es obligatorio');
+        if (mb_strlen($nombre) < 3 || mb_strlen($nombre) > 100) {
+            throw new ReglaNegocioException('El nombre completo debe tener entre 3 y 100 caracteres');
+        }
+        return $nombre;
+    }
+
+    public static function correo(mixed $valor): string
+    {
+        $correo = strtolower(self::textoObligatorio($valor, 'El correo electrónico es obligatorio'));
+        if (!filter_var($correo, FILTER_VALIDATE_EMAIL) || mb_strlen($correo) > 120) {
+            throw new ReglaNegocioException('Ingresa un correo electrónico válido');
+        }
+        return $correo;
+    }
+
+    public static function nombreUsuario(mixed $valor): string
+    {
+        $usuario = self::textoObligatorio($valor, 'El nombre de usuario es obligatorio');
+        if (!preg_match('/^[A-Za-z0-9_.\-]{3,30}$/', $usuario)) {
+            throw new ReglaNegocioException('El usuario debe tener entre 3 y 30 caracteres (letras, números, ., - o _)');
+        }
+        return $usuario;
+    }
+
+    public static function password(mixed $valor): string
+    {
+        $password = is_string($valor) ? $valor : '';
+        if (strlen($password) < 8 || strlen($password) > 128) {
+            throw new ReglaNegocioException('La contraseña debe tener entre 8 y 128 caracteres');
+        }
+        return $password;
+    }
+
     public static function decimal(mixed $valor, string $campo, bool $obligatorio = false): ?string
     {
         if ($valor === null || (is_string($valor) && trim($valor) === '')) {
