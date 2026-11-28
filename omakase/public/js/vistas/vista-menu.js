@@ -1,18 +1,16 @@
-// Vista Menú y Administración (Administrador, RF1 + gestión de roles de usuarios).
+// Vista Menú y Administración (Administrador, RF1).
 
 import {
     listarPlatos, registrarPlato, actualizarPlato, subirImagenPlato, eliminarPlato,
-    listarModificadores, registrarModificador, actualizarModificador, eliminarModificador,
-    listarUsuarios, actualizarUsuario
+    listarModificadores, registrarModificador, actualizarModificador, eliminarModificador
 } from "../api/api.js";
 import { mostrarExito, mostrarError } from "../componentes/notificaciones.js";
 import { abrirModal, cerrarModal, confirmar } from "../componentes/modal.js";
 import { insigniaEstado } from "../componentes/insignia.js";
 import { crear, limpiar, campo, mientrasEspera } from "../util/dom.js";
-import { botonIcono } from "../util/iconos.js";
-import { formatoDinero, formatoPorcentaje, normalizarMonto, etiqueta } from "../util/formato.js";
+import { botonIcono, icono } from "../util/iconos.js";
+import { formatoDinero, formatoPorcentaje, normalizarMonto } from "../util/formato.js";
 
-const ROLES = ["ADMINISTRADOR", "MESERO", "COCINERO", "CAJERO"];
 const CATEGORIAS = ["Del mar", "Platos fuertes", "Antojitos", "Postres", "Bebidas"];
 const TASA_IVA = "0.16"; // IVA fijo del 16 %: ya no se captura en los formularios
 
@@ -35,7 +33,20 @@ export function montar(contenedor, usuarioActual = null) {
     const listaCategorias = crear("datalist", { id: "categorias-menu" },
         CATEGORIAS.map((cat) => crear("option", { value: cat })));
     const precioPlato = crear("input", { type: "number", id: "plato-precio", required: true, min: "0.01", step: "0.01", inputmode: "decimal", autocomplete: "off", placeholder: "85.50" });
-    const imagenPlato = crear("input", { type: "file", id: "plato-imagen", accept: "image/jpeg,image/png,image/webp" });
+    const imagenPlato = crear("input", { type: "file", id: "plato-imagen", accept: "image/jpeg,image/png,image/webp", hidden: true });
+    const textoImagen = crear("span", { class: "boton__texto" }, "Elegir imagen");
+    const botonImagen = crear("button", {
+        type: "button",
+        id: "plato-imagen-boton",
+        class: "boton boton--secundario boton--archivo",
+        onclick: () => imagenPlato.click()
+    }, icono("imagen"), textoImagen);
+    const actualizarTextoImagen = () => {
+        const archivo = imagenPlato.files && imagenPlato.files[0];
+        textoImagen.textContent = archivo ? archivo.name : "Elegir imagen";
+        botonImagen.title = archivo ? archivo.name : "Elegir imagen";
+    };
+    imagenPlato.addEventListener("change", actualizarTextoImagen);
     const botonPlato = crear("button", { type: "submit", class: "boton boton--primario" }, "Guardar plato");
 
     const formularioPlato = crear("form", { class: "formulario formulario--compacto", onsubmit: guardarPlato },
@@ -45,10 +56,14 @@ export function montar(contenedor, usuarioActual = null) {
             campo("Nombre", nombrePlato),
             campo("Categoría", categoriaPlato),
             campo("Precio base", precioPlato),
-            campo("Imagen (opcional)", imagenPlato),
+            crear("div", { class: "campo" },
+                crear("label", { class: "campo__etiqueta", for: "plato-imagen-boton" }, "Imagen (opcional)"),
+                botonImagen,
+                imagenPlato),
             crear("div", { class: "formulario__accion" }, botonPlato)),
         crear("p", { class: "texto-secundario" }, "Imagen: JPG, PNG o WEBP (máx. 5 MB). Al precio base se le suma el IVA (16 %) automáticamente."),
         listaCategorias);
+    formularioPlato.addEventListener("reset", () => setTimeout(actualizarTextoImagen));
 
     // ------------------------------------------------------------ modificadores
     const cuerpoModificadores = crear("tbody");
@@ -70,9 +85,6 @@ export function montar(contenedor, usuarioActual = null) {
             crear("div", { class: "formulario__accion" }, botonModificador)),
         crear("p", { class: "texto-secundario" }, "Una exclusión no tiene costo."));
 
-    // ------------------------------------------------------------ usuarios
-    const cuerpoUsuarios = crear("tbody");
-
     contenedor.appendChild(crear("section", { class: "vista" },
         crear("div", { class: "vista__encabezado" }, crear("h2", { class: "vista__titulo" }, "Menú y Administración")),
         crear("section", { class: "tarjeta" },
@@ -84,16 +96,10 @@ export function montar(contenedor, usuarioActual = null) {
             crear("h3", { class: "tarjeta__titulo" }, "Modificadores"),
             tabla(["ID", "Nombre", "Tipo", "Costo extra", "Acciones"], [3], cuerpoModificadores),
             crear("hr", { class: "separador" }),
-            formularioModificador),
-        crear("section", { class: "tarjeta" },
-            crear("div", { class: "pila" },
-                crear("h3", { class: "tarjeta__titulo" }, "Usuarios y roles"),
-                crear("p", { class: "texto-secundario" }, "Administra los roles y el estado de acceso del personal.")),
-            tabla(["Usuario", "Nombre", "Correo", "Rol", "Estado", "Acciones"], [], cuerpoUsuarios))));
+            formularioModificador)));
 
     cargarPlatos();
     cargarModificadores();
-    cargarUsuarios();
 
     return () => { activa = false; };
 
@@ -158,39 +164,6 @@ export function montar(contenedor, usuarioActual = null) {
         } catch (error) {
             if (!activa) return;
             filaMensaje(cuerpoModificadores, 5, "No se pudieron cargar los modificadores.");
-            mostrarError(error);
-        }
-    }
-
-    async function cargarUsuarios() {
-        if (!cuerpoUsuarios.firstChild) {
-            filaMensaje(cuerpoUsuarios, 6, "Cargando usuarios…", "cargando");
-        }
-        try {
-            const usuarios = await listarUsuarios();
-            if (!activa) return;
-            limpiar(cuerpoUsuarios);
-            if (usuarios.length === 0) {
-                filaMensaje(cuerpoUsuarios, 6, "No hay usuarios registrados.");
-                return;
-            }
-            for (const usr of usuarios) {
-                cuerpoUsuarios.appendChild(crear("tr", {},
-                    crear("td", {}, usr.usuario),
-                    crear("td", {}, usr.nombre),
-                    crear("td", {}, usr.correo),
-                    crear("td", {}, insigniaEstado(usr.rol)),
-                    crear("td", {}, insigniaEstado(usr.activo ? "ACTIVO" : "INACTIVO")),
-                    crear("td", { class: "acciones" },
-                        crear("button", {
-                            type: "button",
-                            class: "boton boton--secundario boton--pequeno",
-                            onclick: () => editarUsuario(usr)
-                        }, "Gestionar"))));
-            }
-        } catch (error) {
-            if (!activa) return;
-            filaMensaje(cuerpoUsuarios, 6, "No se pudieron cargar los usuarios.");
             mostrarError(error);
         }
     }
@@ -356,39 +329,6 @@ export function montar(contenedor, usuarioActual = null) {
                     return false;
                 }
             }
-        });
-    }
-
-    function editarUsuario(usr) {
-        const esPropio = usuarioActual && Number(usuarioActual.id) === Number(usr.id);
-        const rol = crear("select", { id: "editar-usr-rol", disabled: esPropio },
-            ROLES.map((r) => crear("option", { value: r, selected: usr.rol === r }, etiqueta(r))));
-        const activo = crear("input", { type: "checkbox", id: "editar-usr-activo", checked: Boolean(usr.activo), disabled: esPropio });
-
-        abrirModal({
-            titulo: `Usuario: ${usr.usuario}`,
-            contenido: crear("form", { class: "formulario" },
-                crear("p", { class: "texto-secundario" }, `${usr.nombre} (${usr.correo})`),
-                campo("Rol asignado", rol),
-                crear("label", { class: "casilla", for: "editar-usr-activo" }, activo, "Cuenta activa"),
-                esPropio ? crear("p", { class: "texto-secundario" }, "No puedes cambiar tu propio rol ni desactivar tu propia cuenta.") : null),
-            acciones: [
-                { texto: "Volver", tipo: "secundario" },
-                esPropio ? null : {
-                    texto: "Guardar cambios",
-                    tipo: "primario",
-                    alHacerClic: async () => {
-                        try {
-                            await actualizarUsuario(usr.id, { rol: rol.value, activo: activo.checked });
-                            cerrarModal();
-                            mostrarExito(`Usuario "${usr.usuario}" actualizado`);
-                            await cargarUsuarios();
-                        } catch (error) {
-                            mostrarError(error);
-                        }
-                    }
-                }
-            ].filter(Boolean)
         });
     }
 

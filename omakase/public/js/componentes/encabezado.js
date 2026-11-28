@@ -7,7 +7,8 @@ const SECCIONES = [
     { href: "ordenes.html", nombre: "Órdenes", roles: ["MESERO"] },
     { href: "cocina.html", nombre: "Cocina", roles: ["COCINERO"] },
     { href: "caja.html", nombre: "Caja", roles: ["CAJERO"] },
-    { href: "menu.html", nombre: "Menú", roles: ["ADMINISTRADOR"] }
+    { href: "menu.html", nombre: "Menú", roles: ["ADMINISTRADOR"] },
+    { href: "usuarios.html", nombre: "Usuarios", roles: ["GESTOR"] }
 ];
 
 /**

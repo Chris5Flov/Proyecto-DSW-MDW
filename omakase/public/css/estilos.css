@@ -1350,3 +1350,9 @@ select:disabled {
         height: 7rem;
     }
 }
+
+.insignia--gestor {
+    background: #efe6f2;
+    color: #4f2a63;
+    border-color: #c9b3d6;
+}
