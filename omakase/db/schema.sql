@@ -23,25 +23,6 @@ CREATE TABLE IF NOT EXISTS roles (
     UNIQUE KEY uq_roles_nombre (nombre)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
-CREATE TABLE IF NOT EXISTS permisos (
-    id          INT UNSIGNED NOT NULL AUTO_INCREMENT,
-    clave       VARCHAR(60)  NOT NULL,
-    descripcion VARCHAR(180) NOT NULL,
-    PRIMARY KEY (id),
-    UNIQUE KEY uq_permisos_clave (clave)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
-CREATE TABLE IF NOT EXISTS rol_permisos (
-    rol_id     INT UNSIGNED NOT NULL,
-    permiso_id INT UNSIGNED NOT NULL,
-    PRIMARY KEY (rol_id, permiso_id),
-    CONSTRAINT fk_rol_permisos_rol
-        FOREIGN KEY (rol_id) REFERENCES roles (id)
-        ON UPDATE CASCADE ON DELETE CASCADE,
-    CONSTRAINT fk_rol_permisos_permiso
-        FOREIGN KEY (permiso_id) REFERENCES permisos (id)
-        ON UPDATE CASCADE ON DELETE CASCADE
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS usuarios (
     id            INT UNSIGNED NOT NULL AUTO_INCREMENT,

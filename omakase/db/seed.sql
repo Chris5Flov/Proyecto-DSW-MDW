@@ -20,25 +20,6 @@ INSERT INTO roles (id, nombre, descripcion) VALUES
     (4, 'CAJERO',        'Calcula totales, procesa cobros y cierra órdenes listas'),
     (5, 'GESTOR',        'Gestiona usuarios: aprueba altas, asigna roles y activa o desactiva cuentas')
 ON DUPLICATE KEY UPDATE descripcion = VALUES(descripcion);
-
--- Permisos granulares
-INSERT INTO permisos (id, clave, descripcion) VALUES
-    (1, 'MENU_VER',           'Consultar platos y modificadores activos'),
-    (2, 'MENU_ADMINISTRAR',   'Crear, editar y eliminar platos y modificadores'),
-    (3, 'USUARIOS_GESTIONAR', 'Listar usuarios, crear cuentas, cambiar rol y activar/desactivar cuentas'),
-    (4, 'ORDENES_GESTIONAR',  'Abrir órdenes, gestionar líneas y cancelar órdenes'),
-    (5, 'COCINA_OPERAR',      'Ver tablero de cocina y cambiar estado de líneas'),
-    (6, 'CAJA_COBRAR',        'Calcular totales y cobrar órdenes listas')
-ON DUPLICATE KEY UPDATE descripcion = VALUES(descripcion);
-
--- Relación rol <-> permisos (permisos estrictos: cada rol hace solo lo suyo)
-INSERT IGNORE INTO rol_permisos (rol_id, permiso_id) VALUES
-    (1, 1), (1, 2),   -- ADMINISTRADOR: ver y administrar menú
-    (2, 1), (2, 4),   -- MESERO: ver menú y gestionar órdenes
-    (3, 5),           -- COCINERO: operar cocina
-    (4, 6),           -- CAJERO: cobrar
-    (5, 3);           -- GESTOR: gestionar usuarios
-
 -- Usuarios iniciales (hashes bcrypt generados con password_hash)
 INSERT INTO usuarios (id, usuario, nombre, correo, password_hash, rol_id, activo) VALUES
     (1, 'admin',  'Administrador General', 'admin@omakase.local',  '$2y$10$zJ9THNtfYKj8apbDBoSe3.IY9egkLxR5TlMzzL.xSX1bcnT78Rpl.', 1, 1),
