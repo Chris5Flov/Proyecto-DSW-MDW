@@ -87,6 +87,18 @@ export function montar(contenedor) {
         }
     }
 
+    /** Vuelve a leer platos y modificadores (el administrador pudo cambiarlos con la página abierta). */
+    async function refrescarCatalogo() {
+        try {
+            const [platos, modificadores] = await Promise.all([listarPlatos(), listarModificadores()]);
+            if (!estado.activa) return;
+            estado.platos = platos;
+            estado.modificadores = modificadores;
+        } catch {
+            // Si falla, se conserva el catálogo que ya se tenía.
+        }
+    }
+
     async function cargarLista() {
         const consulta = ++estado.consultaLista;
         if (!lista.firstChild) {
@@ -106,6 +118,7 @@ export function montar(contenedor) {
     async function seleccionar(ordenId) {
         estado.ordenSeleccionadaId = ordenId;
         marcarSeleccionada();
+        await refrescarCatalogo();
         await recargarDetalle();
         mostrarEnPantallaAngosta(detalle);
     }
@@ -159,6 +172,7 @@ export function montar(contenedor) {
             id: "editar-cantidad",
             required: true,
             min: "1",
+            max: "99",
             step: "1",
             value: String(linea.cantidad)
         });
@@ -341,6 +355,7 @@ export function montar(contenedor) {
             id: "linea-cantidad",
             required: true,
             min: "1",
+            max: "99",
             step: "1",
             value: "1"
         });

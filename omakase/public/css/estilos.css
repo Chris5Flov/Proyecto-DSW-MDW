@@ -1558,3 +1558,210 @@ select:disabled {
 .panel-resultado--error {
     color: #6F1E28;
 }
+
+/* ---------------------------------------------------------------- sitio público */
+
+a.boton {
+    text-decoration: none;
+}
+
+.encabezado--publico {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+        "logo marca"
+        "nav nav";
+    align-items: center;
+    column-gap: 0.75rem;
+    row-gap: 0.5rem;
+}
+
+.encabezado--publico .encabezado__logo { grid-area: logo; }
+.encabezado--publico .encabezado__marca { grid-area: marca; }
+.encabezado--publico .navegacion { grid-area: nav; }
+
+.encabezado--publico .encabezado__titulo {
+    margin: 0;
+}
+
+.hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    padding: 1.5rem 1rem;
+    background: var(--color-superficie);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+}
+
+.hero__logo {
+    width: 8rem;
+    height: auto;
+}
+
+.hero__titulo {
+    font-size: 1.6rem;
+}
+
+.hero__texto {
+    max-width: 36rem;
+    margin: 0;
+    color: var(--color-texto-secundario);
+}
+
+.hero__acciones {
+    justify-content: center;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--espacio);
+}
+
+.lista-datos {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.chip {
+    display: inline-block;
+    padding: 0.375rem 0.875rem;
+    border: 1px solid rgba(56, 24, 32, 0.3);
+    border-radius: 999px;
+    background: var(--color-superficie);
+    color: var(--color-primario);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.chip:hover {
+    background: var(--color-primario);
+    color: var(--color-texto-sobre-oscuro);
+}
+
+.chip:focus-visible {
+    outline: 3px solid var(--color-primario);
+    outline-offset: 2px;
+}
+
+.carta {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.carta__categoria {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    scroll-margin-top: 6rem;
+}
+
+.carta__titulo {
+    font-size: 1.15rem;
+    padding-bottom: 0.375rem;
+    border-bottom: 2px solid var(--color-primario);
+}
+
+.carta__lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+}
+
+.plato-carta {
+    display: flex;
+    flex-direction: column;
+    background: var(--color-superficie);
+    border: 1px solid rgba(56, 24, 32, 0.18);
+    border-radius: var(--radio);
+    overflow: hidden;
+    box-shadow: var(--sombra);
+}
+
+.plato-carta__foto,
+.plato-carta__sin-foto {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    display: block;
+    background: var(--color-superficie-suave);
+}
+
+.plato-carta__foto {
+    object-fit: cover;
+}
+
+.plato-carta__sin-foto {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--color-texto-secundario);
+}
+
+.plato-carta__cuerpo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding: 0.625rem 0.75rem;
+}
+
+.plato-carta__nombre {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.plato-carta__precio {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--color-marron);
+}
+
+@media (min-width: 50rem) {
+    .encabezado--publico {
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        grid-template-areas: "logo marca nav";
+        column-gap: var(--espacio);
+    }
+
+    .hero {
+        padding: 2.5rem 1.5rem;
+    }
+
+    .hero__logo {
+        width: 11rem;
+    }
+
+    .hero__titulo {
+        font-size: 2rem;
+    }
+
+    .carta__lista {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 75rem) {
+    .carta__lista {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
