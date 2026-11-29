@@ -3,28 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="OMAKASE, restaurante de barrio con comida típica refinada, desde 2026.">
     <title>OMAKASE — Inicio</title>
     <link rel="icon" type="image/png" href="img/logo.png">
     <link rel="stylesheet" href="css/estilos.css">
-    <script type="module" src="js/paginas/inicio.js"></script>
+    <script type="module" src="js/paginas/publico.js"></script>
 </head>
 <body class="pagina">
-    <header class="encabezado">
+    <header class="encabezado encabezado--publico">
+        <a class="encabezado__logo" href="index.html" title="Ir al inicio" aria-label="OMAKASE: ir al inicio">
+            <img src="img/logo.png" alt="" width="488" height="443">
+        </a>
         <div class="encabezado__marca">
-            <h1 class="encabezado__titulo">Restaurante OMAKASE</h1>
+            <p class="encabezado__titulo">Restaurante OMAKASE</p>
         </div>
+        <nav class="navegacion" aria-label="Principal">
+            <a class="pestana pestana--activa" href="index.html" aria-current="page">
+                <span class="pestana__nombre">Inicio</span>
+            </a>
+            <a class="pestana" href="menu-publico.html">
+                <span class="pestana__nombre">Menú</span>
+            </a>
+            <a class="pestana" href="contacto.html">
+                <span class="pestana__nombre">Contacto</span>
+            </a>
+            <a class="pestana" href="login.html" id="enlace-acceso">
+                <span class="pestana__nombre">Acceso del personal</span>
+            </a>
+        </nav>
     </header>
 
-    <main id="contenido" class="contenido contenido--centrado" tabindex="-1">
-        <section class="tarjeta auth-tarjeta" aria-live="polite">
-            <h2 class="tarjeta__titulo">Verificando sesión</h2>
-            <p class="cargando">Redirigiendo a tu espacio de trabajo…</p>
-            <p class="texto-secundario">Si no avanza automáticamente, <a class="enlace" href="login.html">inicia sesión aquí</a>.</p>
-        </section>
+    <main id="contenido" class="contenido" tabindex="-1">
+        <div class="vista">
+            <section class="hero" aria-labelledby="titulo-inicio">
+                <img class="hero__logo" src="img/logo.png" alt="OMAKASE, desde 2026" width="488" height="443">
+                <h1 id="titulo-inicio" class="hero__titulo">Comida típica, refinada</h1>
+                <p class="hero__texto">OMAKASE es un restaurante de barrio con la comida de siempre, preparada con cuidado. Desde 2026, en tu mesa.</p>
+                <div class="fila hero__acciones">
+                    <a class="boton boton--primario boton--grande" href="menu-publico.html">Ver el menú</a>
+                    <a class="boton boton--secundario boton--grande" href="contacto.html">Cómo llegar</a>
+                </div>
+            </section>
+
+            <div class="info-grid">
+                <section class="tarjeta">
+                    <h2 class="tarjeta__titulo">Horario</h2>
+                    <ul class="lista-datos">
+                        <li>Martes a domingo: 13:00 a 22:00</li>
+                        <li>Lunes: cerrado</li>
+                    </ul>
+                </section>
+                <section class="tarjeta">
+                    <h2 class="tarjeta__titulo">Qué servimos</h2>
+                    <ul class="lista-datos">
+                        <li>Del mar y platos fuertes</li>
+                        <li>Antojitos y postres</li>
+                        <li>Bebidas</li>
+                    </ul>
+                </section>
+                <section class="tarjeta">
+                    <h2 class="tarjeta__titulo">Visítanos</h2>
+                    <ul class="lista-datos">
+                        <li>Calle de los Sabores 26, Centro</li>
+                        <li>Puebla, Puebla</li>
+                        <li><a class="enlace" href="contacto.html">Ver datos de contacto</a></li>
+                    </ul>
+                </section>
+            </div>
+        </div>
     </main>
 
     <footer class="pie">
-        <p>OMAKASE · Arquitectura Web</p>
+        <p>OMAKASE · Negocio ficticio con fines académicos</p>
     </footer>
 </body>
 </html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Menú de OMAKASE por categorías, con precios con IVA incluido.">
+    <title>Menú — OMAKASE</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script type="module" src="js/paginas/publico.js"></script>
+    <script type="module" src="js/paginas/menu-publico.js"></script>
+</head>
+<body class="pagina">
+    <header class="encabezado encabezado--publico">
+        <a class="encabezado__logo" href="index.html" title="Ir al inicio" aria-label="OMAKASE: ir al inicio">
+            <img src="img/logo.png" alt="" width="488" height="443">
+        </a>
+        <div class="encabezado__marca">
+            <p class="encabezado__titulo">Restaurante OMAKASE</p>
+        </div>
+        <nav class="navegacion" aria-label="Principal">
+            <a class="pestana" href="index.html">
+                <span class="pestana__nombre">Inicio</span>
+            </a>
+            <a class="pestana pestana--activa" href="menu-publico.html" aria-current="page">
+                <span class="pestana__nombre">Menú</span>
+            </a>
+            <a class="pestana" href="contacto.html">
+                <span class="pestana__nombre">Contacto</span>
+            </a>
+            <a class="pestana" href="login.html" id="enlace-acceso">
+                <span class="pestana__nombre">Acceso del personal</span>
+            </a>
+        </nav>
+    </header>
+
+    <main id="contenido" class="contenido" tabindex="-1">
+        <div class="vista">
+            <div class="vista__encabezado">
+                <h1 class="vista__titulo">Nuestro menú</h1>
+            </div>
+            <p class="texto-secundario">Precios en pesos mexicanos, con IVA incluido.</p>
+            <ul id="indice-categorias" class="chips" aria-label="Categorías del menú"></ul>
+            <div id="carta" class="carta" aria-live="polite">
+                <p class="cargando">Cargando la carta…</p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="pie">
+        <p>OMAKASE · Negocio ficticio con fines académicos</p>
+    </footer>
+</body>
+</html>

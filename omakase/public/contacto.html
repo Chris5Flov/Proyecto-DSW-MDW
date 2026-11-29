@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Dirección, horario y contacto de OMAKASE.">
+    <title>Contacto — OMAKASE</title>
+    <link rel="icon" type="image/png" href="img/logo.png">
+    <link rel="stylesheet" href="css/estilos.css">
+    <script type="module" src="js/paginas/publico.js"></script>
+</head>
+<body class="pagina">
+    <header class="encabezado encabezado--publico">
+        <a class="encabezado__logo" href="index.html" title="Ir al inicio" aria-label="OMAKASE: ir al inicio">
+            <img src="img/logo.png" alt="" width="488" height="443">
+        </a>
+        <div class="encabezado__marca">
+            <p class="encabezado__titulo">Restaurante OMAKASE</p>
+        </div>
+        <nav class="navegacion" aria-label="Principal">
+            <a class="pestana" href="index.html">
+                <span class="pestana__nombre">Inicio</span>
+            </a>
+            <a class="pestana" href="menu-publico.html">
+                <span class="pestana__nombre">Menú</span>
+            </a>
+            <a class="pestana pestana--activa" href="contacto.html" aria-current="page">
+                <span class="pestana__nombre">Contacto</span>
+            </a>
+            <a class="pestana" href="login.html" id="enlace-acceso">
+                <span class="pestana__nombre">Acceso del personal</span>
+            </a>
+        </nav>
+    </header>
+
+    <main id="contenido" class="contenido" tabindex="-1">
+        <div class="vista">
+            <div class="vista__encabezado">
+                <h1 class="vista__titulo">Contacto</h1>
+            </div>
+            <div class="info-grid">
+                <section class="tarjeta">
+                    <h2 class="tarjeta__titulo">Dónde estamos</h2>
+                    <ul class="lista-datos">
+                        <li>Calle de los Sabores 26, Centro</li>
+                        <li>Puebla, Puebla</li>
+                    </ul>
+                </section>
+                <section class="tarjeta">
+                    <h2 class="tarjeta__titulo">Horario</h2>
+                    <ul class="lista-datos">
+                        <li>Martes a domingo: 13:00 a 22:00</li>
+                        <li>Lunes: cerrado</li>
+                    </ul>
+                </section>
+                <section class="tarjeta">
+                    <h2 class="tarjeta__titulo">Escríbenos o llámanos</h2>
+                    <ul class="lista-datos">
+                        <li>Teléfono: +52 222 831 3087</li>
+                        <li>Correo: contacto@omakase.local</li>
+                    </ul>
+                </section>
+            </div>
+            <section class="tarjeta">
+                <h2 class="tarjeta__titulo">Personal del restaurante</h2>
+                <p class="texto-secundario">Si trabajas en OMAKASE, entra al sistema de pedidos con tu usuario.</p>
+                <div class="fila">
+                    <a class="boton boton--primario" href="login.html">Acceso del personal</a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="pie">
+        <p>OMAKASE · Negocio ficticio con fines académicos</p>
+    </footer>
+</body>
+</html>
