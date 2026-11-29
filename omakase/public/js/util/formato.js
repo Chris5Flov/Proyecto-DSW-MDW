@@ -51,7 +51,7 @@ export const ETIQUETAS = {
     SALA: "Sala", PARA_LLEVAR: "Para llevar", DELIVERY: "Delivery",
     EFECTIVO: "Efectivo", TARJETA: "Tarjeta", PASARELA_DIGITAL: "Pasarela digital",
     EXTRA: "Extra", EXCLUSION: "Exclusión",
-    ADMINISTRADOR: "Administrador", MESERO: "Mesero", COCINERO: "Cocinero", CAJERO: "Cajero",
+    ADMINISTRADOR: "Administrador", GESTOR: "Gestor", MESERO: "Mesero", COCINERO: "Cocinero", CAJERO: "Cajero",
     ACTIVO: "Activo", INACTIVO: "Inactivo"
 };
 
