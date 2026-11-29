@@ -7,9 +7,12 @@ import {
 import { mostrarExito, mostrarError } from "../componentes/notificaciones.js";
 import { abrirModal, cerrarModal, confirmar } from "../componentes/modal.js";
 import { insigniaEstado } from "../componentes/insignia.js";
+import { botonIcono } from "../util/iconos.js";
 import { resumenTotales, listaPagos } from "../componentes/totales.js";
 import { crear, limpiar, campo, mientrasEspera, mostrarEnPantallaAngosta } from "../util/dom.js";
 import { formatoDinero, formatoFecha, etiqueta } from "../util/formato.js";
+
+const ORDEN_CATEGORIAS = ["Del mar", "Platos fuertes", "Antojitos", "Postres", "Bebidas"];
 
 const FILTROS = [
     { valor: "ABIERTA", texto: "Abiertas" },
@@ -319,9 +322,9 @@ export function montar(contenedor) {
                     crear("td", { class: "modificadores-linea" }, textoModificadores(linea.modificadores)),
                     crear("td", { class: "celda-estado" }, insigniaEstado(linea.estadoCocina)),
                     crear("td", { class: "acciones" }, linea.editable === true
-                        ? crear("div", { class: "fila" },
-                            crear("button", { type: "button", class: "boton boton--secundario boton--pequeno", onclick: () => editarLinea(orden, linea) }, "Editar"),
-                            crear("button", { type: "button", class: "boton boton--peligro boton--pequeno", onclick: () => pedirCancelarLinea(orden, linea) }, "Cancelar"))
+                        ? crear("div", { class: "fila fila--iconos" },
+                            botonIcono("editar", `Editar ${linea.platoNombre}`, () => editarLinea(orden, linea)),
+                            botonIcono("cancelar", `Cancelar ${linea.platoNombre}`, () => pedirCancelarLinea(orden, linea), "peligro"))
                         : null))))));
     }
 
@@ -332,8 +335,7 @@ export function montar(contenedor) {
                 crear("p", { class: "texto-secundario" }, "No hay platos activos en el menú. Pide al Administrador registrarlos."));
         }
 
-        const plato = crear("select", { id: "linea-plato", required: true },
-            estado.platos.map((p) => crear("option", { value: p.id }, `${p.nombre} (${formatoDinero(p.precioBase)})`)));
+        const plato = crear("select", { id: "linea-plato", required: true }, opcionesPorCategoria(estado.platos));
         const cantidad = crear("input", {
             type: "number",
             id: "linea-cantidad",
@@ -409,4 +411,23 @@ function textoModificadores(modificadores) {
     return modificadores.map((m) => m.tipo === "EXCLUSION"
         ? m.nombre
         : Number(m.costoExtra) > 0 ? `${m.nombre} (+${formatoDinero(m.costoExtra)})` : m.nombre).join(", ");
+}
+
+/** Agrupa los platos por categoría: primero las del menú en su orden, al final "Otros". */
+function opcionesPorCategoria(platos) {
+    const grupos = new Map();
+    for (const p of platos) {
+        const categoria = p.categoria || "Otros";
+        if (!grupos.has(categoria)) grupos.set(categoria, []);
+        grupos.get(categoria).push(p);
+    }
+    const rango = (categoria) => {
+        const i = ORDEN_CATEGORIAS.indexOf(categoria);
+        if (i !== -1) return i;
+        return categoria === "Otros" ? 1000 : 100;
+    };
+    return [...grupos.keys()]
+        .sort((a, b) => rango(a) - rango(b) || a.localeCompare(b, "es"))
+        .map((categoria) => crear("optgroup", { label: categoria },
+            grupos.get(categoria).map((p) => crear("option", { value: p.id }, `${p.nombre} (${formatoDinero(p.precioBase)})`))));
 }

@@ -13,20 +13,26 @@
     --color-texto-sobre-oscuro: #FAFAF7;/* Blanco hueso sobre #381820 */
     --color-borde: #381820;             /* Bordes definidos en vino */
 
-    --color-exito: #1a7f37;
-    --color-peligro: #cf222e;
-    --color-aviso: #bf8700;
-    --color-coccion: #e16f24;
+    --color-exito: #5F6B3C;             /* Oliva */
+    --color-peligro: #8E2A35;           /* Rojo vino */
+    --color-aviso: #9A6A1F;             /* Ocre */
+    --color-coccion: #A4552E;           /* Terracota */
+
+    --color-vino-medio: #5C2D3A;
+    --color-arena: #E3D2B8;
+    --color-gris-calido: #E4DED4;
+    --color-marron: #6B3A2E;
+    --color-inactivo: #7A5F52;
 
     --radio: 0.5rem;
     --espacio: 1rem;
 
     --color-texto-secundario: #5c494e;
     --color-primario-suave: #EAD7C2;
-    --color-exito-suave: #e6f4ea;
-    --color-peligro-suave: #fdecee;
-    --color-aviso-suave: #fff6d6;
-    --color-coccion-suave: #fdeee3;
+    --color-exito-suave: #E9EBDD;
+    --color-peligro-suave: #F5E4E5;
+    --color-aviso-suave: #F3E7CF;
+    --color-coccion-suave: #F3E3DA;
     --color-neutro-suave: #EBD8C1;
     --sombra: 0 4px 16px rgba(56, 24, 32, 0.08), 0 1px 3px rgba(56, 24, 32, 0.12);
     --fuente: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
@@ -530,7 +536,7 @@ select:disabled {
 }
 
 .boton--peligro:hover:not(:disabled) {
-    background: #b11c27;
+    background: #741F29;
 }
 
 .boton--secundario {
@@ -1355,4 +1361,200 @@ select:disabled {
     background: #efe6f2;
     color: #4f2a63;
     border-color: #c9b3d6;
+}
+
+/* ---------------------------------------------------------------- paleta OMAKASE: insignias, órdenes, totales, cocina y caja */
+
+/* Estados con tono suave dentro de la paleta */
+.insignia--pendiente {
+    background: var(--color-arena);
+    color: var(--color-primario);
+    border-color: rgba(56, 24, 32, 0.2);
+}
+
+.insignia--en_coccion {
+    background: var(--color-coccion-suave);
+    color: #7E3F1F;
+    border-color: rgba(164, 85, 46, 0.45);
+}
+
+.insignia--listo,
+.insignia--aprobado {
+    background: var(--color-exito-suave);
+    color: #434C28;
+    border-color: rgba(95, 107, 60, 0.45);
+}
+
+.insignia--cancelada,
+.insignia--rechazado {
+    background: var(--color-peligro-suave);
+    color: #6F1E28;
+    border-color: rgba(142, 42, 53, 0.4);
+}
+
+.insignia--pago-pendiente {
+    background: var(--color-aviso-suave);
+    color: #6B4A12;
+    border-color: rgba(154, 106, 31, 0.5);
+}
+
+/* Tipo y estado de la orden, y estado de la cuenta: solo texto, sin recuadro */
+.insignia--sala,
+.insignia--para_llevar,
+.insignia--delivery,
+.insignia--abierta,
+.insignia--cerrada,
+.insignia--activo,
+.insignia--inactivo {
+    background: none;
+    border: 0;
+    padding: 0;
+    border-radius: 0;
+    font-size: 0.8125rem;
+}
+
+.insignia--sala,
+.insignia--para_llevar,
+.insignia--delivery {
+    color: var(--color-texto-secundario);
+}
+
+.insignia--abierta,
+.insignia--cerrada,
+.insignia--activo {
+    color: var(--color-marron);
+}
+
+.insignia--inactivo {
+    color: var(--color-inactivo);
+}
+
+:is(.insignia--sala, .insignia--para_llevar, .insignia--delivery) + :is(.insignia--abierta, .insignia--cerrada)::before {
+    content: "·";
+    margin-right: 0.5rem;
+    color: var(--color-texto-secundario);
+}
+
+/* Roles */
+.insignia--administrador {
+    background: var(--color-primario);
+    color: var(--color-texto-sobre-oscuro);
+    border-color: var(--color-primario);
+}
+
+.insignia--gestor {
+    background: var(--color-vino-medio);
+    color: var(--color-texto-sobre-oscuro);
+    border-color: var(--color-vino-medio);
+}
+
+.insignia--mesero {
+    background: var(--color-arena);
+    color: var(--color-primario);
+    border-color: rgba(56, 24, 32, 0.25);
+}
+
+.insignia--cocinero {
+    background: var(--color-coccion);
+    color: var(--color-texto-sobre-oscuro);
+    border-color: var(--color-coccion);
+}
+
+.insignia--cajero {
+    background: var(--color-exito);
+    color: var(--color-texto-sobre-oscuro);
+    border-color: var(--color-exito);
+}
+
+/* Orden seleccionada en las listas */
+.tarjeta-orden:hover {
+    background: var(--color-gris-calido);
+}
+
+.tarjeta-orden--seleccionada {
+    background: var(--color-gris-calido);
+    border-color: var(--color-primario);
+    box-shadow: inset 4px 0 0 var(--color-primario);
+}
+
+/* Totales con el color del encabezado y del pie */
+.resumen-totales {
+    background: var(--color-primario);
+    color: var(--color-texto-sobre-oscuro);
+}
+
+.resumen-totales dt {
+    color: #DAC1A3;
+}
+
+.resumen-totales dd {
+    color: var(--color-texto-sobre-oscuro);
+}
+
+.resumen-totales dt.resumen-totales__total {
+    color: var(--color-texto-sobre-oscuro) !important;
+    border-top-color: rgba(218, 193, 163, 0.35);
+}
+
+.resumen-totales dd.resumen-totales__total {
+    color: #DAC1A3 !important;
+    border-top-color: rgba(218, 193, 163, 0.35);
+}
+
+/* Método de pago seleccionado */
+.metodo-pago:has(input:checked) {
+    background: var(--color-primario);
+    border-color: var(--color-primario);
+    color: var(--color-texto-sobre-oscuro);
+}
+
+/* Cocina: columnas con encabezado de color */
+.columna-tablero {
+    --acento: var(--color-vino-medio);
+    background: #ECE1E2;
+    padding: 0 0.75rem 0.75rem;
+    overflow: hidden;
+}
+
+.columna-tablero--coccion {
+    --acento: var(--color-coccion);
+    background: var(--color-coccion-suave);
+}
+
+.columna-tablero--listo {
+    --acento: var(--color-exito);
+    background: var(--color-exito-suave);
+}
+
+.columna-tablero__titulo {
+    margin: 0 -0.75rem;
+    padding: 0.625rem 0.75rem;
+    background: var(--acento);
+    color: var(--color-texto-sobre-oscuro);
+}
+
+.columna-tablero__contador {
+    color: var(--color-primario);
+    font-weight: 700;
+}
+
+.tarjeta-cocina {
+    border-left: 5px solid var(--color-vino-medio);
+}
+
+.tarjeta-cocina--coccion {
+    border-left-color: var(--color-coccion);
+}
+
+.tarjeta-cocina--listo {
+    border-left-color: var(--color-exito);
+}
+
+/* Resultados de pago y avisos */
+.panel-resultado--exito {
+    color: #434C28;
+}
+
+.panel-resultado--error {
+    color: #6F1E28;
 }
