@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /login.html
+Disallow: /registro.html
+Disallow: /ordenes.html
+Disallow: /cocina.html
+Disallow: /caja.html
+Disallow: /menu.html
+Disallow: /usuarios.html
+Disallow: /acceso-denegado.html
+
+Sitemap: http://127.0.0.1:8000/sitemap.xml
