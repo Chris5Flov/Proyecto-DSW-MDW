@@ -16,6 +16,7 @@ const TASA_IVA = "0.16"; // IVA fijo del 16 %: ya no se captura en los formulari
 
 export function montar(contenedor, usuarioActual = null) {
     let activa = true;
+    const estadoCostoNuevo = { valorPrevio: "" }; // debe declararse antes del return de montar
 
     // ------------------------------------------------------------ platos
     const listaPlatos = crear("ul", { class: "lista-platos" });
@@ -361,7 +362,6 @@ export function montar(contenedor, usuarioActual = null) {
         });
     }
 
-    const estadoCostoNuevo = { valorPrevio: "" };
     function guardarModificador(evento) {
         evento.preventDefault();
         const nombre = nombreModificador.value.trim();

@@ -42,6 +42,10 @@ export function restablecerPassword(usuarioId, { password }) {
 
 // ---------------------------------------------------------------- Menú
 
+export function listarMenuPublico() {
+    return peticion("GET", "/menu-publico", undefined, { redirigirSiNoAutenticado: false });
+}
+
 export function listarPlatos() {
     return peticion("GET", "/platos");
 }
