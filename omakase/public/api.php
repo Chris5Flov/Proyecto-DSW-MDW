@@ -46,6 +46,9 @@ try {
         ['PUT',  '#^/api/usuarios/([^/]+)$#', fn(string $id) => $usuario->actualizar($id)],
         ['POST', '#^/api/usuarios/([^/]+)/password$#', fn(string $id) => $usuario->restablecerPassword($id)],
 
+        // Carta pública (sin sesión)
+        ['GET',    '#^/api/menu-publico$#',       fn() => $menu->listarMenuPublico()],
+
         // Menú (RF1)
         ['GET',    '#^/api/platos$#',             fn() => $menu->listarPlatos()],
         ['POST',   '#^/api/platos$#',             fn() => $menu->registrarPlato()],

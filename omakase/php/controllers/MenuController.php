@@ -23,6 +23,12 @@ final class MenuController
         $this->usuarios = $usuarios;
     }
 
+    /** Carta pública: no requiere sesión; solo lectura y sin datos internos. */
+    public function listarMenuPublico(): never
+    {
+        Respuesta::ok($this->menu->listarMenuPublico());
+    }
+
     public function listarPlatos(): never
     {
         Sesion::exigirRol($this->usuarios, ['ADMINISTRADOR', 'MESERO']);

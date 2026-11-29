@@ -29,6 +29,31 @@ final class MenuRepository
         return array_map([$this, 'platoDto'], $stmt->fetchAll());
     }
 
+    /**
+     * Carta pública: solo platos activos y solo lo que se muestra al cliente.
+     * El precio ya incluye el IVA de cada plato (redondeo HALF_UP a 2 decimales).
+     * @return list<array{nombre:string, categoria:string, imagen:?string, precio:string}>
+     */
+    public function listarMenuPublico(): array
+    {
+        $stmt = $this->pdo->query(
+            'SELECT nombre, categoria, imagen, precio_base, tasa_impuesto
+             FROM platos
+             WHERE activo = 1
+             ORDER BY categoria ASC, nombre ASC'
+        );
+        return array_map(static function (array $f): array {
+            $factor = bcadd('1', (string) $f['tasa_impuesto'], 4);
+            $conIva = Validacion::redondearHalfUp(bcmul((string) $f['precio_base'], $factor, 6), 2);
+            return [
+                'nombre'    => (string) $f['nombre'],
+                'categoria' => (string) $f['categoria'],
+                'imagen'    => $f['imagen'] !== null ? (string) $f['imagen'] : null,
+                'precio'    => $conIva,
+            ];
+        }, $stmt->fetchAll());
+    }
+
     /** @return array<string, string> */
     public function registrarPlato(string $id, string $nombre, string $categoria, string $precioBase, string $tasaImpuesto): array
     {
@@ -45,7 +70,7 @@ final class MenuRepository
             $stmt->execute([
                 ':id'     => $id,
                 ':nombre' => $nombre,
-                ':categria' => $categoria,
+                ':categoria' => $categoria,
                 ':precio' => $precioBase,
                 ':tasa'   => $tasaImpuesto,
             ]);

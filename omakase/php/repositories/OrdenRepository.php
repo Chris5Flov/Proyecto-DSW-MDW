@@ -93,8 +93,8 @@ final class OrdenRepository
     /** @param list<string> $modificadorIds */
     public function agregarLinea(string $ordenId, string $platoId, int $cantidad, array $modificadorIds): array
     {
-        if ($cantidad <= 0) {
-            throw new ReglaNegocioException('La cantidad debe ser mayor a cero');
+        if ($cantidad < 1 || $cantidad > 99) {
+            throw new ReglaNegocioException('La cantidad debe estar entre 1 y 99');
         }
 
         return $this->enTransaccion(function () use ($ordenId, $platoId, $cantidad, $modificadorIds): array {
@@ -128,8 +128,8 @@ final class OrdenRepository
     /** @param list<string> $modificadorIds */
     public function modificarLinea(string $ordenId, string $lineaId, int $cantidad, array $modificadorIds): array
     {
-        if ($cantidad <= 0) {
-            throw new ReglaNegocioException('La cantidad debe ser mayor a cero');
+        if ($cantidad < 1 || $cantidad > 99) {
+            throw new ReglaNegocioException('La cantidad debe estar entre 1 y 99');
         }
 
         return $this->enTransaccion(function () use ($ordenId, $lineaId, $cantidad, $modificadorIds): array {
